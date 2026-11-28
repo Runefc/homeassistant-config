@@ -334,18 +334,28 @@
   conditions: []
   actions:
   - delay:
-      hours: 0
-      minutes: 0
       seconds: 5
-      milliseconds: 0
-  - device_id: 6b2348f85663897cf7acb6e717a396bd
-    domain: mobile_app
-    type: notify
+  - action: notify.mobile_app_rune_telefon
     data:
-      channel: Alarm
-      importance: high
-    title: 'Alarm:'
-    message: Alarm
+      message: command_ringer_mode
+      data:
+        command: normal
+  - action: notify.mobile_app_rune_telefon
+    data:
+      message: command_volume_level
+      data:
+        media_stream: notification_stream
+        command: 100
+  - delay:
+      seconds: 1
+  - action: notify.mobile_app_rune_telefon
+    data:
+      title: Alarm
+      message: Alarm udløst
+      data:
+        ttl: 0
+        priority: high
+        channel: Alarm
   - action: notify.mobile_app_maries_iphone_2
     data:
       title: Alarm
